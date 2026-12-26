@@ -14,7 +14,7 @@
   --lg-sidebar-alpha: 0.62;
   --lg-header-alpha: 0.55;
   --lg-composer-alpha: 0.78;
-  --lg-overlay-alpha: 0.86;
+  --lg-overlay-alpha: 0.96;
   --lg-content-alpha: 0.86;
   --lg-accent-rgb: 76 154 255;
   --lg-button-rgb: 40 92 204;
@@ -39,6 +39,11 @@ html[data-dsh-glass] {
 }
 
 html[data-dsh-glass] body {
+  /* dsh-market marks its sticky header rows when they pin to the top. Keep
+     that surface opaque so cards never scroll visibly through the controls.
+     The fallback for other consumers is the restored opaque bg-base token. */
+  --dshm-stuck-bg: rgb(var(--lg-fill-rgb));
+  --dshm-sticky-bg: rgb(var(--lg-fill-rgb));
   background-color: var(--lg-bg-mid) !important;
   background-image:
     radial-gradient(64% 58% at 9% 7%, var(--lg-glow-1), transparent 70%),

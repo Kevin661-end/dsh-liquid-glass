@@ -27,7 +27,7 @@ An optional liquid-glass appearance plugin for [DeepSeek Harness](https://github
 Use the prebuilt release tarball (recommended):
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.0/dsh-liquid-glass-theme.tgz
+dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.1/dsh-liquid-glass-theme.tgz
 ```
 
 Or install from the GitHub repository source:
@@ -54,7 +54,7 @@ Open the Liquid glass studio and switch **Enable liquid glass** off. Harness imm
 | Corner radius | 8–36 px | 24 px |
 | Ambient light | 0–100% | 70% |
 | Sidebar / header / composer opacity | 0–100% (scaled by overall opacity) | 62 / 55 / 78% |
-| Overlay opacity | minimum 55% for legibility | 86% |
+| Overlay opacity | minimum 94% for legibility | 86% |
 | Motion | on / off | on |
 
 **Reset appearance** restores the visual defaults above without changing the on/off state. If Harness rejects a config write, the studio shows that the change is only active for this session instead of pretending it was saved.
@@ -80,7 +80,7 @@ Issues and suggestions are welcome in [GitHub Issues](https://github.com/Kevin66
 - **夜海 / 晨雾**：深色模式是石墨蓝的夜海，浅色模式是雾白的晨雾。
 - **主色选择**：六种预设色加自定义颜色；主按钮和焦点轮廓会按所选颜色自动调整对比度。
 - **材质调节**：整体浓度、背景模糊、圆角、环境光强度。
-- **分区域不透明度**：侧边栏、顶栏、输入框、弹层分别调节；弹层保留最低 55% 的不透明度保证文字可读。
+- **分区域不透明度**：侧边栏、顶栏、输入框、弹层分别调节；弹层保留最低 94% 的不透明度保证文字可读。
 - **快捷外观面板**：侧边栏底部「液态玻璃」打开，即可边看边调；插件配置区也有同一套设置。
 - **真正的插件配置持久化**：外观值保存为当前 Harness profile 的 volatile 插件配置，不使用浏览器 localStorage；同 profile 下的浏览器共享设置，旧浏览器设置会一次性迁移进去。
 - **可访问性**：快捷面板支持 Tab 焦点循环、Esc 关闭、焦点归还；系统「减少动态效果」和面板动效开关都会生效。
@@ -95,7 +95,7 @@ Issues and suggestions are welcome in [GitHub Issues](https://github.com/Kevin66
 推荐使用预构建的 GitHub Release 包：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.0/dsh-liquid-glass-theme.tgz
+dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.1/dsh-liquid-glass-theme.tgz
 ```
 
 或者直接从源码仓库安装：

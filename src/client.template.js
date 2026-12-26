@@ -53,7 +53,7 @@ window.__ModuleLoader__.load({
         radius: '圆角',
         glow: '环境光强度',
         regions: '分区域不透明度',
-        regionsHint: '整体浓度会与分区域数值相乘；弹层保留 55% 的最低不透明度，其余区域可以调到完全透明。',
+        regionsHint: '整体浓度会与分区域数值相乘；弹层保留 94% 的最低不透明度，其余区域可以调到完全透明。',
         sidebar: '侧边栏',
         header: '顶栏',
         composer: '输入框',
@@ -94,7 +94,7 @@ window.__ModuleLoader__.load({
         radius: 'Corner radius',
         glow: 'Ambient light',
         regions: 'Per-region opacity',
-        regionsHint: 'Overall opacity scales each region. Overlays keep a 55% minimum; the other regions can become fully transparent.',
+        regionsHint: 'Overall opacity scales each region. Overlays keep a 94% minimum; the other regions can become fully transparent.',
         sidebar: 'Sidebar',
         header: 'Header',
         composer: 'Composer',
@@ -281,6 +281,12 @@ window.__ModuleLoader__.load({
         : 0.97 * strength
     }
 
+    // Menus and popovers sit directly over dense conversation text. Keep them
+    // almost solid by default so nothing underneath reads as a second line.
+    function overlayAlpha(value, overall) {
+      return clamp(0.94 + 0.055 * (value / 100) * (overall / 100), 0.94, 0.995)
+    }
+
     function ensureContrastOn(accent, background, target = 3.1) {
       if (contrastRatio(accent, background) >= target) return accent
       const hsl = rgbToHsl(accent)
@@ -324,7 +330,7 @@ window.__ModuleLoader__.load({
         '--lg-sidebar-alpha': String(areaAlpha(settings.sidebarOpacity, settings.opacity, 0)),
         '--lg-header-alpha': String(areaAlpha(settings.headerOpacity, settings.opacity, 0)),
         '--lg-composer-alpha': String(areaAlpha(settings.composerOpacity, settings.opacity, 0)),
-        '--lg-overlay-alpha': String(areaAlpha(settings.overlayOpacity, settings.opacity, 0.55)),
+        '--lg-overlay-alpha': String(overlayAlpha(settings.overlayOpacity, settings.opacity)),
         '--lg-content-alpha': String(clamp((dark ? 0.82 : 0.88) * (0.9 + 0.1 * g), 0.6, 0.94)),
         '--lg-accent-rgb': accentRgb.join(' '),
         '--lg-button-rgb': button.rgb,
@@ -351,12 +357,11 @@ window.__ModuleLoader__.load({
       for (const scheme of ['light', 'dark']) {
         const dark = scheme === 'dark'
         const fill = schemeFill(dark)
-        const overlayA = areaAlpha(settings.overlayOpacity, settings.opacity, 0.55)
+        const overlayA = overlayAlpha(settings.overlayOpacity, settings.opacity)
         const inputA = clamp(overlayA * 0.95, 0.55, 0.96)
         modes[scheme] = {
-          '--dsw-alias-bg-base': 'transparent',
-          '--dsw-specific-sidebar-fill': 'transparent',
           '--dsw-specific-menu': rgba(fill, overlayA),
+          '--dsw-menu-surface-fill': rgba(fill, overlayA),
           '--dsw-alias-menu-group-header-fill': rgba(fill, Math.min(0.98, overlayA + 0.065)),
           '--dsw-specific-input-major': rgba(fill, inputA),
           '--dsw-specific-selector': rgba(accentRgb, dark ? 0.19 : 0.14),
