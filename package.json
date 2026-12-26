@@ -1,0 +1,64 @@
+{
+  "name": "dsh-liquid-glass-theme",
+  "version": "1.1.0",
+  "description": "Optional liquid-glass appearance for DeepSeek Harness, with night-sea and morning-mist palettes, custom accent colors, and per-region opacity controls.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kevin661-end/dsh-liquid-glass.git"
+  },
+  "homepage": "https://github.com/Kevin661-end/dsh-liquid-glass#readme",
+  "bugs": {
+    "url": "https://github.com/Kevin661-end/dsh-liquid-glass/issues"
+  },
+  "author": "Kevin661-end",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "liquid-glass",
+    "glassmorphism",
+    "ui"
+  ],
+  "engines": {
+    "dsh": "0.3.0-rc.5"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "src",
+    "build.cjs"
+  ],
+  "scripts": {
+    "build": "node build.cjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

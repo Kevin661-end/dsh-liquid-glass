@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Liquid glass",
+    "description": "An optional global liquid-glass appearance for Harness: night-sea for dark mode, morning-mist for light mode, custom accent colors, per-region transparency, blur, radius, ambient light, and motion controls. Your built-in themes stay untouched and can be used at any time.",
+    "detail": "docs/DETAIL.md"
+  }
+}
