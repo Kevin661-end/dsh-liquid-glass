@@ -360,6 +360,9 @@ window.__ModuleLoader__.load({
         const overlayA = overlayAlpha(settings.overlayOpacity, settings.opacity)
         const inputA = clamp(overlayA * 0.95, 0.55, 0.96)
         modes[scheme] = {
+          // Let page-level roots show the wall of glass behind them. Surfaces
+          // that must stay solid (menus, sticky headers) get dedicated rules.
+          '--dsw-alias-bg-base': 'transparent',
           // The Windows titlebar overlay samples this token for its native
           // caption-button background. Transparent keeps the glass canvas
           // visible behind minimize / maximize / close.

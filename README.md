@@ -27,7 +27,7 @@ An optional liquid-glass appearance plugin for [DeepSeek Harness](https://github
 Use the prebuilt release tarball (recommended):
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.2/dsh-liquid-glass-theme.tgz
+dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.3/dsh-liquid-glass-theme.tgz
 ```
 
 Or install from the GitHub repository source:
@@ -95,7 +95,7 @@ Issues and suggestions are welcome in [GitHub Issues](https://github.com/Kevin66
 推荐使用预构建的 GitHub Release 包：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.2/dsh-liquid-glass-theme.tgz
+dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.3/dsh-liquid-glass-theme.tgz
 ```
 
 或者直接从源码仓库安装：
