@@ -9,7 +9,7 @@ An optional liquid-glass appearance plugin for [DeepSeek Harness](https://github
 - **Night sea / Morning mist** — dark mode becomes a graphite-blue night sea; light mode becomes a pale morning mist.
 - **Accent color** — six ready-made swatches plus a custom color picker, with contrast-aware primary buttons and focus rings.
 - **Glass material controls** — overall opacity, backdrop blur, corner radius and ambient light strength.
-- **Per-region opacity** — sidebar, header, composer and overlays can be tuned independently.
+- **Per-region opacity** — both sidebars, header, composer and overlays can be tuned independently.
 - **Quick studio** — open **Liquid glass** at the bottom of the sidebar to adjust everything with a live preview. The same controls are available on the plugin's configuration area.
 - **Plugin-level persistence** — appearance values are volatile plugin config stored in the active Harness profile, not in browser `localStorage`. Browsers using the same profile share them. A one-time migration moves old browser-local values into the plugin config.
 - **Accessibility** — keyboard focus stays inside the quick dialog and returns to its trigger; reduced-motion preferences and the in-plugin motion switch are honored; focus and button contrast are derived from the selected accent.
@@ -19,7 +19,7 @@ An optional liquid-glass appearance plugin for [DeepSeek Harness](https://github
 
 - DeepSeek Harness **0.3.0-rc.5** (the exact version this release was built and tested against), Windows desktop.
 - The plugin uses the current Harness UI structure to acquire its glass surfaces. Major Harness UI updates may require a plugin update; the manifest intentionally pins the tested Harness version for now.
-- Tested visual scope: sidebar, workspace header, main conversation panel, conversation header, composer, menus, and the appearance studio. Empty-session hero, plugin-specific pages and the right-sidebar content area mostly follow Harness theme tokens instead of becoming additional glass slabs.
+- Tested visual scope: both sidebars (left navigation and the right-side panel for context, task manager and similar tabs), workspace header, main conversation panel, conversation header, composer, menus, and the appearance studio. The Windows titlebar controls sit on the glass canvas. Empty-session hero and plugin-specific inner pages mostly follow Harness theme tokens.
 - This is a CSS material (blur, saturation, edge highlights, soft shadows, ambient color). It does not use WebGL refraction.
 
 ## Install
@@ -27,7 +27,7 @@ An optional liquid-glass appearance plugin for [DeepSeek Harness](https://github
 Use the prebuilt release tarball (recommended):
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.1/dsh-liquid-glass-theme.tgz
+dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.2/dsh-liquid-glass-theme.tgz
 ```
 
 Or install from the GitHub repository source:
@@ -88,14 +88,14 @@ Issues and suggestions are welcome in [GitHub Issues](https://github.com/Kevin66
 
 ### 兼容性
 
-本版本针对 **DeepSeek Harness 0.3.0-rc.5**（Windows 桌面）制作并测试。玻璃外观依赖当前版本的界面结构；Harness 大幅更新界面后可能需要更新插件，因此当前 manifest 精确锁定测试过的版本。主要玻璃化范围是侧边栏、工作区顶栏、主对话面板、会话顶栏、输入框、菜单及外观面板；新会话首页、部分插件页面和右侧栏内容区主要沿用 Harness 的原主题样式。
+本版本针对 **DeepSeek Harness 0.3.0-rc.5**（Windows 桌面）制作并测试。玻璃外观依赖当前版本的界面结构；Harness 大幅更新界面后可能需要更新插件，因此当前 manifest 精确锁定测试过的版本。主要玻璃化范围是左右两侧栏（左侧导航与右侧的上下文、任务管理等面板）、工作区顶栏、主对话面板、会话顶栏、输入框、菜单及外观面板；Windows 标题栏窗口按钮也直接浮在玻璃画布上。新会话首页和部分插件内页主要沿用 Harness 的原主题样式。
 
 ### 安装
 
 推荐使用预构建的 GitHub Release 包：
 
 ```sh
-dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.1/dsh-liquid-glass-theme.tgz
+dsh plugin --profile desktop add https://github.com/Kevin661-end/dsh-liquid-glass/releases/download/v1.1.2/dsh-liquid-glass-theme.tgz
 ```
 
 或者直接从源码仓库安装：

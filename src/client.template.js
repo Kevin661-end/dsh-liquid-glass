@@ -54,7 +54,7 @@ window.__ModuleLoader__.load({
         glow: '环境光强度',
         regions: '分区域不透明度',
         regionsHint: '整体浓度会与分区域数值相乘；弹层保留 94% 的最低不透明度，其余区域可以调到完全透明。',
-        sidebar: '侧边栏',
+        sidebar: '侧边栏（左右）',
         header: '顶栏',
         composer: '输入框',
         overlay: '弹层',
@@ -95,7 +95,7 @@ window.__ModuleLoader__.load({
         glow: 'Ambient light',
         regions: 'Per-region opacity',
         regionsHint: 'Overall opacity scales each region. Overlays keep a 94% minimum; the other regions can become fully transparent.',
-        sidebar: 'Sidebar',
+        sidebar: 'Sidebars',
         header: 'Header',
         composer: 'Composer',
         overlay: 'Overlays',
@@ -360,6 +360,10 @@ window.__ModuleLoader__.load({
         const overlayA = overlayAlpha(settings.overlayOpacity, settings.opacity)
         const inputA = clamp(overlayA * 0.95, 0.55, 0.96)
         modes[scheme] = {
+          // The Windows titlebar overlay samples this token for its native
+          // caption-button background. Transparent keeps the glass canvas
+          // visible behind minimize / maximize / close.
+          '--dsw-specific-sidebar-fill': 'transparent',
           '--dsw-specific-menu': rgba(fill, overlayA),
           '--dsw-menu-surface-fill': rgba(fill, overlayA),
           '--dsw-alias-menu-group-header-fill': rgba(fill, Math.min(0.98, overlayA + 0.065)),
